@@ -36,6 +36,7 @@ torch:
   default: false
 
 _tasks:
+  - command: git rev-parse --is-inside-work-tree >/dev/null 2>&1 || git init
   - command: uv add --dev ruff ty
   - command: uv add --dev ipykernel ipywidgets
     when: "{{ notebook }}"
